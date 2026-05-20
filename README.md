@@ -46,7 +46,7 @@ See [`.env.backup.example`](.env.backup.example) for env vars.
 | `R2_ACCESS_KEY_ID` | ✅ | | R2 API token ID (write-only) |
 | `R2_SECRET_ACCESS_KEY` | ✅ | | R2 API token secret |
 | `ENCRYPTION_PASSPHRASE` | ✅ | | gpg symmetric passphrase. Store separately from R2 creds. If lost, backups are unrecoverable. |
-| `BACKUP_CRON` | | `0 2 * * *` | Cron expression (container TZ is UTC by default) |
+| `BACKUP_CRON` | | `0 2 * * *` | Schedule, format `MINUTE HOUR * * *` (daily at HH:MM in `$TZ`). For richer schedules, run `backup.sh` from host cron instead. |
 | `BACKUP_NAME_PREFIX` | | `backup` | Filename prefix, e.g. `panelsuite` |
 | `TZ` | | `UTC` | |
 

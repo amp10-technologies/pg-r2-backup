@@ -4,7 +4,6 @@ RUN apk add --no-cache \
       postgresql16-client \
       aws-cli \
       gnupg \
-      dcron \
       bash \
       tzdata \
       ca-certificates
@@ -12,7 +11,6 @@ RUN apk add --no-cache \
 WORKDIR /app
 
 COPY scripts/ /app/scripts/
-COPY crontab.template /app/crontab.template
 
 RUN chmod +x /app/scripts/*.sh
 
